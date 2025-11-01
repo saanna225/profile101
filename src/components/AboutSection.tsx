@@ -1,0 +1,88 @@
+import { useEffect, useState } from "react";
+
+interface TimelineStop {
+  title: string;
+  subtitle: string;
+  delay: number;
+}
+
+const timelineStops: TimelineStop[] = [
+  { title: "Undergraduate Education", subtitle: "Foundation in Engineering", delay: 0 },
+  { title: "Nestlé Internship", subtitle: "APM Role", delay: 200 },
+  { title: "University of Stuttgart", subtitle: "Master's in ECE & ML", delay: 400 },
+];
+
+const AboutSection = () => {
+  const [visibleStops, setVisibleStops] = useState<number[]>([]);
+
+  useEffect(() => {
+    timelineStops.forEach((stop, index) => {
+      setTimeout(() => {
+        setVisibleStops(prev => [...prev, index]);
+      }, stop.delay);
+    });
+  }, []);
+
+  return (
+    <section className="min-h-screen flex items-center justify-center px-6 py-24">
+      <div className="container mx-auto grid md:grid-cols-2 gap-12 items-center">
+        {/* Left - Timeline */}
+        <div className="space-y-8">
+          <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent animate-fade-in">
+            About Me
+          </h2>
+          <p className="text-lg text-muted-foreground leading-relaxed animate-fade-in">
+            Product Manager with a technical and creative background spanning ECE, Machine Learning, 
+            and business strategy. Bridging technology and user needs to build impactful solutions.
+          </p>
+          
+          {/* Timeline */}
+          <div className="relative pl-8 space-y-6">
+            {/* Vertical line */}
+            <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-secondary to-transparent" />
+            
+            {timelineStops.map((stop, index) => (
+              <div
+                key={index}
+                className={`relative transition-all duration-700 ${
+                  visibleStops.includes(index) 
+                    ? "opacity-100 translate-x-0" 
+                    : "opacity-0 -translate-x-4"
+                }`}
+              >
+                {/* Dot */}
+                <div className={`absolute -left-8 top-2 w-4 h-4 rounded-full border-2 ${
+                  index === 0 ? "bg-primary border-primary" :
+                  index === 1 ? "bg-secondary border-secondary" :
+                  "bg-accent border-accent"
+                } shadow-glow-mixed`} />
+                
+                {/* Content */}
+                <div className="bg-card border border-border rounded-lg p-4 hover:border-primary transition-colors duration-300">
+                  <h3 className="font-semibold text-foreground">{stop.title}</h3>
+                  <p className="text-sm text-muted-foreground">{stop.subtitle}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Right - Portrait */}
+        <div className="flex justify-center animate-fade-in-right">
+          <div className="relative">
+            <div className="absolute inset-0 bg-gradient-to-br from-primary to-secondary rounded-2xl blur-2xl opacity-30 animate-float" />
+            <div className="relative w-64 h-96 md:w-80 md:h-[480px] rounded-2xl overflow-hidden border-2 border-border">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=600&fit=crop"
+                alt="Portrait"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default AboutSection;
