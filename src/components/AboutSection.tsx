@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 interface TimelineStop {
   title: string;
@@ -14,6 +14,21 @@ const timelineStops: TimelineStop[] = [
 
 const AboutSection = () => {
   const [visibleStops, setVisibleStops] = useState<number[]>([]);
+  const audioRef = useRef<HTMLAudioElement>(null);
+
+  const handleMouseEnter = () => {
+    if (audioRef.current) {
+      audioRef.current.currentTime = 0;
+      audioRef.current.play().catch(err => console.log('Audio play failed:', err));
+    }
+  };
+
+  const handleMouseLeave = () => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+    }
+  };
 
   useEffect(() => {
     timelineStops.forEach((stop, index) => {
@@ -71,11 +86,20 @@ const AboutSection = () => {
         <div className="flex justify-center animate-fade-in-right">
           <div className="relative">
             <div className="absolute inset-0 bg-gradient-to-br from-primary to-secondary rounded-2xl blur-2xl opacity-30 animate-float" />
-            <div className="relative w-64 h-96 md:w-80 md:h-[480px] rounded-2xl overflow-hidden border-2 border-border">
+            <div 
+              className="relative w-64 h-96 md:w-80 md:h-[480px] rounded-2xl overflow-hidden border-2 border-border cursor-pointer transition-transform hover:scale-105"
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
+            >
               <img
                 src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=600&fit=crop"
                 alt="Portrait"
                 className="w-full h-full object-cover"
+              />
+              <audio 
+                ref={audioRef}
+                src="/audio/intro.mp3"
+                preload="auto"
               />
             </div>
           </div>
