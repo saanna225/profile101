@@ -92,13 +92,13 @@ const AboutSection = () => {
               onMouseLeave={handleMouseLeave}
             >
               <img
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=600&fit=crop"
+                src="/images/profile.jpg"
                 alt="Portrait"
                 className="w-full h-full object-cover"
               />
               <audio 
                 ref={audioRef}
-                src="/audio/intro.mp3"
+                src="/audio/intro.m4a"
                 preload="auto"
               />
             </div>
