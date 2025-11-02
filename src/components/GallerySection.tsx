@@ -3,16 +3,16 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const images = [
   {
-    url: "https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=800&h=600&fit=crop",
+    url: "/images/iete-speaking.jpg",
+    caption: "Speaking at IETE Student Forum"
+  },
+  {
+    url: "/images/badminton.jpg",
     caption: "Winning badminton tournament in Madison 🏸"
   },
   {
-    url: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&h=600&fit=crop",
+    url: "/images/team-celebration.jpg",
     caption: "Team celebration with project administrator"
-  },
-  {
-    url: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=600&fit=crop",
-    caption: "Speaking at industry conference"
   }
 ];
 
