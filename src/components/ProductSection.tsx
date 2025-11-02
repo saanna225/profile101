@@ -37,6 +37,42 @@ const products = [
       { metric: "Monetization Path", impact: "Verified artisans subscription tier (₹199/month) opens recurring revenue" },
       { metric: "Google Ecosystem", impact: "Gemini API, Cloud SQL, Firebase Auth, Blockchain Node Service integration" }
     ]
+  },
+  {
+    painPoint: "New users struggle to locate saved pins after saving, leading to 40%+ abandonment",
+    solution: "Smart 'Saved Pins Navigation' Button - Floating navigation with contextual awareness that lights up when pins are saved",
+    outcome: "12-15% improvement in week-1 retention, 30% longer session time for returning users",
+    userInsights: [
+      { metric: "Beginners", impact: "Immediate feedback after saving builds confidence and reduces cognitive load" },
+      { metric: "Seniors", impact: "One-tap access with larger icons improves usability on tablets and smartphones" },
+      { metric: "Frequent Users", impact: "Faster workflow for pinning and revisiting ideas during browsing" },
+      { metric: "Accessibility", impact: "Voice navigation and haptic confirmation support included" }
+    ],
+    businessImpacts: [
+      { metric: "New User Retention", impact: "Reduces confusion for 40%+ of new users, improving week-1 retention by 12-15%" },
+      { metric: "Demographic Expansion", impact: "Attracts 50+ age users who value clarity and obvious UI buttons" },
+      { metric: "Ad Impression Lift", impact: "Users spend ~30% longer per session viewing saved boards, increasing ad exposure" },
+      { metric: "Brand Positioning", impact: "Reinforces Pinterest as inclusive platform with WCAG 2.2 compliance" },
+      { metric: "Accessibility Standards", impact: "Senior-friendly UX improves market reach and usability scores" }
+    ]
+  },
+  {
+    painPoint: "Users miss savings opportunities because they don't check offers before or after transactions",
+    solution: "Transaction-Linked Offer Arrow + Daily Smart Deal Digest - Shows relevant offers after each transaction with daily savings recap",
+    outcome: "3-5× higher offer click-through rates, 20% increase in weekly app opens",
+    userInsights: [
+      { metric: "Simplicity", impact: "Offers appear right where spending happens, no hunting required" },
+      { metric: "Awareness", impact: "Users learn to optimize daily spend without changing behavior" },
+      { metric: "Satisfaction", impact: "Daily savings recap provides dopamine boost and feeling of being smart" },
+      { metric: "Accessibility", impact: "Seniors can tap arrow instead of navigating multiple tabs" }
+    ],
+    businessImpacts: [
+      { metric: "Offer Engagement", impact: "Transaction-linked placements drive 3-5× higher click-through vs standalone rewards pages" },
+      { metric: "Cross-Sell Growth", impact: "Real-time deal awareness encourages Chase-linked merchant use, boosting interchange revenue" },
+      { metric: "Customer Retention", impact: "Personalized post-transaction nudges improve app open rate by ~20% weekly" },
+      { metric: "Cost Efficiency", impact: "Uses existing partner data and reward APIs with no new acquisition cost" },
+      { metric: "Partner ROI", impact: "Higher redemption volume increases partner satisfaction and loyalty" }
+    ]
   }
 ];
 
