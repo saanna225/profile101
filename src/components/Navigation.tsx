@@ -111,7 +111,7 @@ const Navigation = () => {
             className="gap-2"
             asChild
           >
-            <a href="/Sahana-Diwakar-Resume.pdf" target="_blank" rel="noopener noreferrer">
+            <a href="/Sahana-Diwakar-Resume.pdf" download="Sahana-Diwakar-Resume.pdf">
               <FileText className="w-4 h-4" />
               CV / Resume
             </a>
