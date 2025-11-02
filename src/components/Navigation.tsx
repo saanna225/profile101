@@ -1,14 +1,36 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Mail, Linkedin, FileText, BookOpen, Phone } from "lucide-react";
+import { Mail, Linkedin, FileText, BookOpen, Phone, Code } from "lucide-react";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 const Navigation = () => {
   const [isContactExpanded, setIsContactExpanded] = useState(false);
 
+  const skillsData = [
+    { category: "Software Tools", skills: "SQL, Python, PowerBI, Tableau, AWS Sagemaker" },
+    { category: "Product and Marketing", skills: "Confluence, Jira, CRM, Hubspot, Canva, Adobe Photoshop, Gong.io, Figma" },
+    { category: "Machine Learning Tools", skills: "Pytorch, Keras, HuggingFace, Google Vertex AI" },
+  ];
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
       <div className="container mx-auto px-6 py-4 flex items-center justify-between">
-        {/* Left - Contact Info */}
+        {/* Left - Contact Info & Skills */}
         <div className="flex items-center gap-4">
           <button
             onClick={() => setIsContactExpanded(!isContactExpanded)}
@@ -16,6 +38,42 @@ const Navigation = () => {
           >
             Connect with Me
           </button>
+          
+          <Sheet>
+            <SheetTrigger asChild>
+              <button className="text-foreground hover:text-primary transition-colors duration-300 flex items-center gap-2">
+                <Code className="w-4 h-4" />
+                Skills
+              </button>
+            </SheetTrigger>
+            <SheetContent side="left" className="w-[90vw] sm:w-[600px] overflow-y-auto">
+              <SheetHeader>
+                <SheetTitle>Technical Skills</SheetTitle>
+                <SheetDescription>
+                  Comprehensive toolkit spanning software development, product management, and machine learning
+                </SheetDescription>
+              </SheetHeader>
+              
+              <div className="mt-6">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead className="w-[200px]">Category</TableHead>
+                      <TableHead>Skills</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {skillsData.map((row, index) => (
+                      <TableRow key={index}>
+                        <TableCell className="font-medium">{row.category}</TableCell>
+                        <TableCell>{row.skills}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            </SheetContent>
+          </Sheet>
           {isContactExpanded && (
             <div className="flex items-center gap-3 animate-fade-in-left">
               <a
@@ -53,7 +111,7 @@ const Navigation = () => {
             className="gap-2"
             asChild
           >
-            <a href="/Sahana-Diwakar-Resume.pdf" download>
+            <a href="/Sahana-Diwakar-Resume.pdf" target="_blank" rel="noopener noreferrer">
               <FileText className="w-4 h-4" />
               CV / Resume
             </a>
