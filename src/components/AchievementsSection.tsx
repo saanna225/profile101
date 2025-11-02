@@ -4,43 +4,36 @@ const achievements = [
   {
     type: "publication",
     icon: BookOpen,
-    title: "ML in Product Management",
-    subtitle: "IEEE Conference 2023",
+    title: "Schizophrenia GUI detection using ML models",
+    subtitle: "IEEE Publication",
     color: "primary"
   },
   {
     type: "certificate",
     icon: Trophy,
-    title: "Product Management Pro",
-    subtitle: "Stanford Online",
-    color: "secondary"
-  },
-  {
-    type: "award",
-    icon: Award,
-    title: "Innovation Award",
-    subtitle: "Nestlé APM Program",
-    color: "accent"
-  },
-  {
-    type: "publication",
-    icon: BookOpen,
-    title: "AI Ethics Framework",
-    subtitle: "Tech Journal 2024",
-    color: "primary"
-  },
-  {
-    type: "certificate",
-    icon: Trophy,
-    title: "ML Specialization",
+    title: "Google Program Management",
     subtitle: "Coursera",
     color: "secondary"
   },
   {
     type: "award",
     icon: Award,
-    title: "Leadership Excellence",
-    subtitle: "University of Stuttgart",
+    title: "Nailit 24hr Product Hackathon",
+    subtitle: "Achievement",
+    color: "accent"
+  },
+  {
+    type: "certificate",
+    icon: Trophy,
+    title: "NASA Ideathon 2023",
+    subtitle: "Innovative ideas by young minds",
+    color: "secondary"
+  },
+  {
+    type: "award",
+    icon: Award,
+    title: "SAP Math Abacus State Championship",
+    subtitle: "Achievement",
     color: "accent"
   }
 ];

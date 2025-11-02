@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Mail, Linkedin, FileText, BookOpen } from "lucide-react";
+import { Mail, Linkedin, FileText, BookOpen, Phone } from "lucide-react";
 
 const Navigation = () => {
   const [isContactExpanded, setIsContactExpanded] = useState(false);
@@ -19,14 +19,21 @@ const Navigation = () => {
           {isContactExpanded && (
             <div className="flex items-center gap-3 animate-fade-in-left">
               <a
-                href="mailto:your.email@example.com"
+                href="mailto:sahanadiwakar12@gmail.com"
                 className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
               >
                 <Mail className="w-4 h-4" />
                 <span>Email</span>
               </a>
               <a
-                href="https://linkedin.com/in/yourprofile"
+                href="tel:6082177494"
+                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+              >
+                <Phone className="w-4 h-4" />
+                <span>Phone</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/sahana-diwakar/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-sm text-muted-foreground hover:text-secondary transition-colors"
@@ -40,13 +47,27 @@ const Navigation = () => {
 
         {/* Center - CV & Blog */}
         <div className="flex items-center gap-4">
-          <Button variant="outline" size="sm" className="gap-2">
-            <FileText className="w-4 h-4" />
-            CV / Resume
+          <Button 
+            variant="outline" 
+            size="sm" 
+            className="gap-2"
+            asChild
+          >
+            <a href="/Sahana-Diwakar-Resume.pdf" download>
+              <FileText className="w-4 h-4" />
+              CV / Resume
+            </a>
           </Button>
-          <Button variant="outline" size="sm" className="gap-2">
-            <BookOpen className="w-4 h-4" />
-            Blog
+          <Button 
+            variant="outline" 
+            size="sm" 
+            className="gap-2"
+            asChild
+          >
+            <a href="https://medium.com/@sahanadiwakar12" target="_blank" rel="noopener noreferrer">
+              <BookOpen className="w-4 h-4" />
+              Blog
+            </a>
           </Button>
         </div>
 

@@ -33,7 +33,7 @@ const Index = () => {
     const checkAndScroll = () => {
       const timeSinceLastInteraction = Date.now() - lastInteractionRef.current;
       
-      if (timeSinceLastInteraction >= 7000) {
+      if (timeSinceLastInteraction >= 35000) {
         const nextSection = (currentSection + 1) % totalSections;
         scrollToSection(nextSection);
       }

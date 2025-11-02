@@ -31,7 +31,7 @@ const GallerySection = () => {
     <section className="min-h-screen flex items-center justify-center px-6 py-24">
       <div className="container mx-auto max-w-4xl">
         <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-          Gallery
+          Latest Achievements
         </h2>
         
         <div className="relative">
