@@ -50,6 +50,17 @@ const AboutSection = () => {
             Product Manager with a technical and creative background spanning ECE, Machine Learning, 
             and business strategy. Bridging technology and user needs to build impactful solutions.
           </p>
+          <p className="text-lg text-muted-foreground leading-relaxed animate-fade-in">
+            To check on my projects, look at my{" "}
+            <a 
+              href="https://github.com/saanna225" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-primary hover:text-secondary transition-colors underline"
+            >
+              GitHub
+            </a>
+          </p>
           
           {/* Timeline */}
           <div className="relative pl-8 space-y-6">
@@ -86,21 +97,26 @@ const AboutSection = () => {
         <div className="flex justify-center animate-fade-in-right">
           <div className="relative">
             <div className="absolute inset-0 bg-gradient-to-br from-primary to-secondary rounded-2xl blur-2xl opacity-30 animate-float" />
-            <div 
-              className="relative w-64 h-96 md:w-80 md:h-[480px] rounded-2xl overflow-hidden border-2 border-border cursor-pointer transition-transform hover:scale-105"
-              onMouseEnter={handleMouseEnter}
-              onMouseLeave={handleMouseLeave}
-            >
-              <img
-                src="/images/profile.jpg"
-                alt="Portrait"
-                className="w-full h-full object-cover"
-              />
-              <audio 
-                ref={audioRef}
-                src="/audio/intro.m4a"
-                preload="auto"
-              />
+            <div className="space-y-3">
+              <div 
+                className="relative w-64 h-96 md:w-80 md:h-[480px] rounded-2xl overflow-hidden border-2 border-border cursor-pointer transition-transform hover:scale-105"
+                onMouseEnter={handleMouseEnter}
+                onMouseLeave={handleMouseLeave}
+              >
+                <img
+                  src="/images/profile.jpg"
+                  alt="Portrait"
+                  className="w-full h-full object-cover"
+                />
+                <audio 
+                  ref={audioRef}
+                  src="/audio/intro.m4a"
+                  preload="auto"
+                />
+              </div>
+              <p className="text-sm text-muted-foreground text-center italic">
+                Hover over the image to hear me talk
+              </p>
             </div>
           </div>
         </div>

@@ -130,7 +130,9 @@ const Navigation = () => {
         </div>
 
         {/* Right - Animated Logo */}
-        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-secondary animate-glow-pulse" />
+        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-secondary animate-glow-pulse flex items-center justify-center">
+          <span className="text-white font-bold text-lg">SD</span>
+        </div>
       </div>
     </nav>
   );
