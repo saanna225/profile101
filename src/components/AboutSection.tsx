@@ -9,7 +9,8 @@ interface TimelineStop {
 const timelineStops: TimelineStop[] = [
   { title: "JSSATE Bengaluru, India", subtitle: "Bachelors in Electronics and Communication", delay: 0 },
   { title: "Nestlé Internship", subtitle: "APM Role", delay: 200 },
-  { title: "University of Wisconsin Madison", subtitle: "Masters in Electrical and Computer Engineering", delay: 400 },
+  { title: "Varcons Technology Internship", subtitle: "APM Role", delay: 400 },
+  { title: "University of Wisconsin Madison", subtitle: "Masters in Electrical and Computer Engineering", delay: 600 },
 ];
 
 const AboutSection = () => {
