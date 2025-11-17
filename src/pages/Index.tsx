@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import Navigation from "@/components/Navigation";
 import AboutSection from "@/components/AboutSection";
 import ProductSection from "@/components/ProductSection";
+import PrototypesSection from "@/components/PrototypesSection";
 import GallerySection from "@/components/GallerySection";
 import AchievementsSection from "@/components/AchievementsSection";
 import ProgressIndicator from "@/components/ProgressIndicator";
@@ -15,7 +16,7 @@ const Index = () => {
   const autoScrollTimerRef = useRef<NodeJS.Timeout | null>(null);
   const lastInteractionRef = useRef<number>(Date.now());
 
-  const totalSections = 4;
+  const totalSections = 5;
 
   // Scroll to section
   const scrollToSection = (index: number) => {
@@ -113,10 +114,14 @@ const Index = () => {
       </div>
       
       <div ref={(el) => el && (sectionsRef.current[2] = el)}>
-        <GallerySection />
+        <PrototypesSection />
       </div>
       
       <div ref={(el) => el && (sectionsRef.current[3] = el)}>
+        <GallerySection />
+      </div>
+      
+      <div ref={(el) => el && (sectionsRef.current[4] = el)}>
         <AchievementsSection />
       </div>
     </div>
