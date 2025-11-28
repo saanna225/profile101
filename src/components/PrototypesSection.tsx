@@ -3,6 +3,16 @@ import { Card, CardContent } from "@/components/ui/card";
 
 const prototypes = [
   {
+    name: "AnythingElse",
+    url: "https://anythingelse.lovable.app/",
+    description: "Never forget essentials when leaving home - wallet, gym bag, and more"
+  },
+  {
+    name: "EasySplit",
+    url: "https://easysplit.lovable.app/auth",
+    description: "Split bills effortlessly with friends by uploading bill pictures"
+  },
+  {
     name: "Imbue Growth Sphere",
     url: "https://imbue-growth-sphere.lovable.app/",
     description: "Interactive growth and development platform"
