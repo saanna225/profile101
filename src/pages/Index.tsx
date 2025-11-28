@@ -110,11 +110,11 @@ const Index = () => {
       </div>
       
       <div ref={(el) => el && (sectionsRef.current[1] = el)}>
-        <ProductSection />
+        <PrototypesSection />
       </div>
       
       <div ref={(el) => el && (sectionsRef.current[2] = el)}>
-        <PrototypesSection />
+        <ProductSection />
       </div>
       
       <div ref={(el) => el && (sectionsRef.current[3] = el)}>
