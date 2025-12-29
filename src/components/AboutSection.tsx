@@ -97,11 +97,11 @@ const AboutSection = () => {
         </div>
 
         {/* Right - Portrait */}
-        <div className="flex justify-center animate-fade-in-right">
-          <div className="relative">
+        <div className="flex justify-center items-center animate-fade-in-right">
+          <div className="relative flex flex-col items-center">
             <div className="absolute inset-0 bg-gradient-to-br from-primary to-secondary rounded-2xl blur-2xl opacity-30 animate-float" />
-            <div className="space-y-3">
-              <h3 className="text-2xl md:text-3xl text-center italic text-foreground font-light">Sahana Diwakar</h3>
+            <div className="flex flex-col items-center space-y-3">
+              <h3 className="text-2xl md:text-3xl italic text-foreground font-light">Sahana Diwakar</h3>
               <div
                 className="relative w-64 h-96 md:w-80 md:h-[480px] rounded-2xl overflow-hidden border-2 border-border cursor-pointer transition-transform hover:scale-105"
                 onMouseEnter={handleMouseEnter}
@@ -110,8 +110,8 @@ const AboutSection = () => {
                 <img src="/images/profile.jpg" alt="Portrait" className="w-full h-full object-cover" />
                 <audio ref={audioRef} src="/audio/intro.m4a" preload="auto" />
               </div>
-              <p className="text-sm text-muted-foreground text-center italic">Hover over the image to hear me talk</p>
-              <div className="mt-6 p-4 bg-card/50 border border-border rounded-lg">
+              <p className="text-sm text-muted-foreground italic">Hover over the image to hear me talk</p>
+              <div className="mt-6 p-4 bg-card/50 border border-border rounded-lg max-w-80">
                 <p className="text-sm text-muted-foreground text-center">
                   <span className="font-semibold text-primary">Fun fact:</span> I love photoshopping! I take my neighborhood kids on hikes to help them click and edit pictures on weekends!
                 </p>
