@@ -35,6 +35,13 @@ const achievements = [
     title: "SAP Math Abacus State Championship",
     subtitle: "Achievement",
     color: "accent"
+  },
+  {
+    type: "award",
+    icon: Trophy,
+    title: "3 MVPs Secured",
+    subtitle: "Pre-College Sports Competition",
+    color: "primary"
   }
 ];
 
