@@ -28,6 +28,14 @@ const PrototypesSection = () => {
   return (
     <section className="min-h-screen flex items-center justify-center px-4 py-20">
       <div className="max-w-4xl w-full">
+        {/* Current Work Section */}
+        <div className="mb-16 text-center">
+          <h3 className="text-2xl md:text-3xl font-semibold text-primary mb-3">Current Work</h3>
+          <p className="text-lg text-muted-foreground italic max-w-2xl mx-auto">
+            Exploring finance-investment lessons, a weekly newsletter for people starting out new including me!!
+          </p>
+        </div>
+
         <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 text-foreground">
           Live Prototypes
         </h2>
