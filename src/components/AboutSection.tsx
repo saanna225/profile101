@@ -111,6 +111,11 @@ const AboutSection = () => {
                 <audio ref={audioRef} src="/audio/intro.m4a" preload="auto" />
               </div>
               <p className="text-sm text-muted-foreground text-center italic">Hover over the image to hear me talk</p>
+              <div className="mt-6 p-4 bg-card/50 border border-border rounded-lg">
+                <p className="text-sm text-muted-foreground text-center">
+                  <span className="font-semibold text-primary">Fun fact:</span> I love photoshopping! I take my neighborhood kids on hikes to help them click and edit pictures on weekends!
+                </p>
+              </div>
             </div>
           </div>
         </div>
