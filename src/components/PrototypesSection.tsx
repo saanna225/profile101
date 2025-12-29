@@ -32,7 +32,15 @@ const PrototypesSection = () => {
         <div className="mb-16 text-center">
           <h3 className="text-2xl md:text-3xl font-semibold text-primary mb-3">Current Work</h3>
           <p className="text-lg text-muted-foreground italic max-w-2xl mx-auto">
-            Exploring finance-investment lessons, a weekly newsletter for people starting out new including me!!
+            Exploring finance-investment lessons, a weekly newsletter for people starting out new including me!!{" "}
+            <a
+              href="https://medium.com/@sahanadiwakar12"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary hover:text-secondary transition-colors underline not-italic font-medium"
+            >
+              Check it out here
+            </a>
           </p>
         </div>
 
