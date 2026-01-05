@@ -100,9 +100,9 @@ export default {
           "0%, 100%": { transform: "translateY(0px)" },
           "50%": { transform: "translateY(-10px)" }
         },
-        "marquee": {
-          "0%": { transform: "translateX(0%)" },
-          "100%": { transform: "translateX(-33.33%)" }
+        "marquee-single": {
+          "0%": { transform: "translateX(100vw)" },
+          "100%": { transform: "translateX(-100%)" }
         }
       },
       animation: {
@@ -115,7 +115,7 @@ export default {
         "slide-up": "slide-up 0.6s ease-out",
         "flip-card": "flip-card 0.6s ease-in-out",
         "float": "float 3s ease-in-out infinite",
-        "marquee": "marquee 10s linear infinite",
+        "marquee-single": "marquee-single 8s linear infinite",
       },
     },
   },
