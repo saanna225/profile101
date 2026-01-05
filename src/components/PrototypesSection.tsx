@@ -16,7 +16,7 @@ const prototypes = [
 const productBreakdowns = [
   {
     name: "Ditto",
-    url: "/documents/product-breakdown-startups/ditto-analysis.docx",
+    url: "https://drive.google.com/drive/folders/1UHxN1mmpj2m_nQCfslBKSsm-xyjJWB9V?usp=sharing",
   },
 ];
 
