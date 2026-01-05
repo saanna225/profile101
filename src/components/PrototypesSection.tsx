@@ -43,9 +43,9 @@ const PrototypesSection = () => {
         {/* Product Breakdown - Startups - Horizontal Scroll */}
         <div className="mb-16">
           <h4 className="text-xl font-medium text-center text-foreground mb-4">Product Breakdown - Startups</h4>
-          <div className="overflow-hidden">
-            <div className="flex gap-6 animate-marquee">
-              {[...productBreakdowns, ...productBreakdowns, ...productBreakdowns].map((item, index) => (
+          <div className="overflow-hidden relative">
+            <div className="flex animate-marquee-single">
+              {productBreakdowns.map((item, index) => (
                 <a
                   key={index}
                   href={item.url}
