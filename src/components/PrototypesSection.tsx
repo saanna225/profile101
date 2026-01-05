@@ -34,7 +34,7 @@ const PrototypesSection = () => {
           <p className="text-lg text-muted-foreground italic max-w-2xl mx-auto">
             Exploring finance-investment lessons, a weekly newsletter for people starting out new, including me!!{" "}
             <a
-              href="https://medium.com/@sahanadiwakar12"
+              href="https://drive.google.com/drive/folders/1g1XtZJBJ8vFDo1_cKy0JbCbe136Xd-sC?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary hover:text-secondary transition-colors underline not-italic font-medium"
