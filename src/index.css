@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* TikTok-inspired dark theme */
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 98%;
+
+    /* TikTok pink accent */
+    --primary: 349 93% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    /* TikTok cyan accent */
+    --secondary: 178 100% 56%;
+    --secondary-foreground: 0 0% 0%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 178 100% 56%;
+    --accent-foreground: 0 0% 0%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 349 93% 58%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens for TikTok theme */
+    --tiktok-pink: 349 93% 58%;
+    --tiktok-cyan: 178 100% 56%;
+    --glow-pink: 349 93% 58%;
+    --glow-cyan: 178 100% 56%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(349 93% 58%), hsl(178 100% 56%));
+    --gradient-glow: linear-gradient(135deg, hsl(349 93% 58% / 0.2), hsl(178 100% 56% / 0.2));
+    
+    /* Shadows and glows */
+    --shadow-glow-pink: 0 0 30px hsl(349 93% 58% / 0.5);
+    --shadow-glow-cyan: 0 0 30px hsl(178 100% 56% / 0.5);
+    --shadow-glow-mixed: 0 0 40px hsl(349 93% 58% / 0.3), 0 0 60px hsl(178 100% 56% / 0.2);
+    
+    /* Transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom utilities for 3D effects */
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  
+  .transform-style-3d {
+    transform-style: preserve-3d;
+  }
+  
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+  
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
