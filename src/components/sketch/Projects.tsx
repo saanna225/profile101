@@ -41,9 +41,9 @@ const olderPages = [
     detail: "Led a 5-person team, worked with UI/UX and demoed to stakeholders.",
   },
   {
-    title: "0 to 1 yoga platform",
-    result: "+40% traffic, 20% fewer funnel drop-offs",
-    detail: "Dug into HubSpot funnels and ran lean experiments with a 4-person team.",
+    title: "Hiwonder xArm robot",
+    result: "Demonstrated Hanoi tower calibration within a limited workspace",
+    detail: "Currently exploring vision transformers for enhanced color analysis.",
   },
 ];
 
