@@ -153,30 +153,35 @@
 }
 .impact-burst { animation: impact-burst 0.35s ease-out forwards; }
 
-/* portrait: color washes in diagonally, led by a pencil */
-@keyframes color-in {
+/* portrait: color is painted in over ~5s, led by a brush. Ragged mask edge = brushy look. */
+@keyframes paint-in {
   from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
   to { -webkit-mask-position: 0% 0; mask-position: 0% 0; }
 }
-.color-in {
-  -webkit-mask-image: linear-gradient(120deg, #000 40%, transparent 60%);
-  mask-image: linear-gradient(120deg, #000 40%, transparent 60%);
-  -webkit-mask-size: 300% 100%;
-  mask-size: 300% 100%;
+.paint-in {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H 158 C 162 8 152 14 160 22 S 150 36 159 44 S 152 58 161 66 S 151 80 160 88 L 162 100 H 0 Z' fill='black'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H 158 C 162 8 152 14 160 22 S 150 36 159 44 S 152 58 161 66 S 151 80 160 88 L 162 100 H 0 Z' fill='black'/%3E%3C/svg%3E");
+  -webkit-mask-size: 200% 100%;
+  mask-size: 200% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
   -webkit-mask-position: 100% 0;
   mask-position: 100% 0;
-  animation: color-in 2.4s ease-in-out 0.9s forwards;
+  animation: paint-in 5s linear 0.8s forwards;
 }
-@keyframes pencil-sweep {
-  0% { opacity: 0; left: -10%; top: -6%; transform: rotate(35deg); }
-  10% { opacity: 1; }
-  50% { left: 30%; top: 40%; transform: rotate(28deg); }
-  85% { opacity: 1; }
-  100% { opacity: 0; left: 75%; top: 95%; transform: rotate(38deg); }
+@keyframes brush-sweep {
+  /* brush tip tracks the paint edge: tip x = left + ~19% of the photo width */
+  0% { opacity: 0; left: -19%; top: 10%; transform: rotate(80deg); }
+  5% { opacity: 1; }
+  25% { left: 6%; top: 68%; transform: rotate(95deg); }
+  50% { left: 31%; top: 12%; transform: rotate(80deg); }
+  75% { left: 56%; top: 70%; transform: rotate(95deg); }
+  95% { opacity: 1; }
+  100% { opacity: 0; left: 81%; top: 30%; transform: rotate(85deg); }
 }
-.pencil-sweep {
+.brush-sweep {
   opacity: 0;
-  animation: pencil-sweep 2.4s ease-in-out 0.9s forwards;
+  animation: brush-sweep 5s linear 0.8s forwards;
 }
 
 @keyframes pop-in {
@@ -202,6 +207,6 @@
 @media (prefers-reduced-motion: reduce) {
   .swing { animation: none !important; }
   .reveal, .pop-in { opacity: 1 !important; animation: none !important; }
-  .color-in { animation: none !important; -webkit-mask-image: none; mask-image: none; }
-  .pencil-sweep { display: none; }
+  .paint-in { animation: none !important; -webkit-mask-image: none; mask-image: none; }
+  .brush-sweep { display: none; }
 }
