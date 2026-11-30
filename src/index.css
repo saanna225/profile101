@@ -153,6 +153,32 @@
 }
 .impact-burst { animation: impact-burst 0.35s ease-out forwards; }
 
+/* portrait: color washes in diagonally, led by a pencil */
+@keyframes color-in {
+  from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  to { -webkit-mask-position: 0% 0; mask-position: 0% 0; }
+}
+.color-in {
+  -webkit-mask-image: linear-gradient(120deg, #000 40%, transparent 60%);
+  mask-image: linear-gradient(120deg, #000 40%, transparent 60%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  animation: color-in 2.4s ease-in-out 0.9s forwards;
+}
+@keyframes pencil-sweep {
+  0% { opacity: 0; left: -10%; top: -6%; transform: rotate(35deg); }
+  10% { opacity: 1; }
+  50% { left: 30%; top: 40%; transform: rotate(28deg); }
+  85% { opacity: 1; }
+  100% { opacity: 0; left: 75%; top: 95%; transform: rotate(38deg); }
+}
+.pencil-sweep {
+  opacity: 0;
+  animation: pencil-sweep 2.4s ease-in-out 0.9s forwards;
+}
+
 @keyframes pop-in {
   0% { opacity: 0; transform: translateY(8px) scale(0.97); }
   100% { opacity: 1; transform: none; }
@@ -176,4 +202,6 @@
 @media (prefers-reduced-motion: reduce) {
   .swing { animation: none !important; }
   .reveal, .pop-in { opacity: 1 !important; animation: none !important; }
+  .color-in { animation: none !important; -webkit-mask-image: none; mask-image: none; }
+  .pencil-sweep { display: none; }
 }
