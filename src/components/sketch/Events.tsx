@@ -1,4 +1,5 @@
 import { Reveal, SectionTitle } from "./shared";
+import VoiceHello from "./VoiceHello";
 
 const Bagel = () => (
   <svg viewBox="0 0 200 200" className="w-full h-full bagel-spin" aria-hidden="true">
@@ -70,6 +71,7 @@ const Events = () => (
               </div>
             </div>
           </div>
+          <VoiceHello />
           <p className="absolute -bottom-6 inset-x-0 text-center font-hand text-2xl text-neutral-700">
             6 events in 3 weeks
           </p>

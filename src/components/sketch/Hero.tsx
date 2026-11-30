@@ -15,9 +15,19 @@ const Hero = () => (
         I grow AI products by <span className="sketch-underline">building the communities</span> around them.
       </p>
       <p className="mt-4 max-w-2xl text-neutral-600 leading-relaxed pop-in" style={{ animationDelay: "240ms" }}>
-        Growth and community at <strong className="text-neutral-900 font-medium">Wajo AI</strong>. Before that, founding
-        member at <strong className="text-neutral-900 font-medium">GutGutGoose</strong> (YC), running partnerships and
-        events. Electrical engineer by training, so I still build the tools I use. Based in San Francisco.
+        Growth and community at <strong className="text-neutral-900 font-medium">Wajo AI</strong>. Before that, first intern
+        at <strong className="text-neutral-900 font-medium">GutGutGoose</strong> (YC), running partnerships and events. Electrical engineer by training, so I still build the tools I use. Based in San Francisco.
+      </p>
+      <p className="mt-3 max-w-2xl text-neutral-600 leading-relaxed pop-in" style={{ animationDelay: "300ms" }}>
+        I also love writing, and solving customer needs through dev marketing.{" "}
+        <a
+          href="https://medium.com/@sahanadiwakar12"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-neutral-900 underline decoration-[var(--strava)] decoration-2 underline-offset-4 hover:text-strava transition-colors"
+        >
+          Read my posts on Medium ↗
+        </a>
       </p>
 
       <div className="relative mt-4 hidden md:block">

@@ -112,20 +112,46 @@
 @keyframes spin-reverse {
   to { transform: rotate(-360deg); }
 }
-.bagel-spin { animation: spin 14s linear infinite; }
-.orbit { animation: spin 6s linear infinite; }
-.orbit-upright { animation: spin-reverse 6s linear infinite; }
+/* bagel and mic never stop, on purpose */
+.bagel-spin { animation: spin 8s linear infinite; }
+.orbit { animation: spin 5s linear infinite; }
+.orbit-upright { animation: spin-reverse 5s linear infinite; }
 
 @keyframes draw {
   to { stroke-dashoffset: 0; }
 }
 
 @keyframes board-thunk {
-  0% { transform: rotate(0); }
-  30% { transform: rotate(0.8deg); }
-  65% { transform: rotate(-0.4deg); }
-  100% { transform: rotate(0); }
+  0% { transform: translateX(0) rotate(0); }
+  20% { transform: translateX(5px) rotate(0.9deg); }
+  45% { transform: translateX(-3px) rotate(-0.5deg); }
+  70% { transform: translateX(1.5px) rotate(0.2deg); }
+  100% { transform: translateX(0) rotate(0); }
 }
+
+/* arrow arcs up from the bow and lands in the target (transform-origin = arrow tip) */
+@keyframes arrow-fly {
+  0% { transform: translate(81px, 82px) rotate(-2deg); }
+  50% { transform: translate(170px, 30px) rotate(-14deg); }
+  100% { transform: translate(250px, 36px) rotate(-8deg); }
+}
+/* after the hit the shaft wobbles around the buried tip and settles */
+@keyframes arrow-quiver {
+  0% { transform: translate(250px, 36px) rotate(-8deg); }
+  12% { transform: translate(250px, 36px) rotate(-1deg); }
+  26% { transform: translate(250px, 36px) rotate(-14deg); }
+  40% { transform: translate(250px, 36px) rotate(-3.5deg); }
+  55% { transform: translate(250px, 36px) rotate(-11.5deg); }
+  70% { transform: translate(250px, 36px) rotate(-5.5deg); }
+  85% { transform: translate(250px, 36px) rotate(-9deg); }
+  100% { transform: translate(250px, 36px) rotate(-8deg); }
+}
+@keyframes impact-burst {
+  0% { opacity: 0; transform: scale(0.6); }
+  40% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.impact-burst { animation: impact-burst 0.35s ease-out forwards; }
 
 @keyframes pop-in {
   0% { opacity: 0; transform: translateY(8px) scale(0.97); }
@@ -148,6 +174,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .swing, .bagel-spin, .orbit, .orbit-upright { animation: none !important; }
+  .swing { animation: none !important; }
   .reveal, .pop-in { opacity: 1 !important; animation: none !important; }
 }
