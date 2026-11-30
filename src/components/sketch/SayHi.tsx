@@ -45,7 +45,7 @@ const SayHi = () => (
       </ul>
     </div>
     <footer className="mt-20 text-center font-hand text-lg text-neutral-400">
-      sketched with love (and a lot of coffee) in San Francisco
+      sketched with love and hope
     </footer>
   </section>
 );
