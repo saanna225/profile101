@@ -2,63 +2,41 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Sketchbook theme: white paper, graphite ink, one Strava-orange accent. Colors in HSL. */
 
 @layer base {
   :root {
-    /* TikTok-inspired dark theme */
-    --background: 0 0% 4%;
-    --foreground: 0 0% 98%;
+    --background: 60 20% 99%;
+    --foreground: 0 0% 12%;
 
-    --card: 0 0% 8%;
-    --card-foreground: 0 0% 98%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 12%;
 
-    --popover: 0 0% 8%;
-    --popover-foreground: 0 0% 98%;
-
-    /* TikTok pink accent */
-    --primary: 349 93% 58%;
+    --primary: 0 0% 12%;
     --primary-foreground: 0 0% 100%;
+    --secondary: 40 10% 94%;
+    --secondary-foreground: 0 0% 12%;
 
-    /* TikTok cyan accent */
-    --secondary: 178 100% 56%;
-    --secondary-foreground: 0 0% 0%;
+    --muted: 40 10% 95%;
+    --muted-foreground: 0 0% 40%;
 
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 60%;
+    --accent: 19 98% 50%;
+    --accent-foreground: 0 0% 100%;
 
-    --accent: 178 100% 56%;
-    --accent-foreground: 0 0% 0%;
-
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 15%;
-    --input: 0 0% 15%;
-    --ring: 349 93% 58%;
+    --border: 0 0% 85%;
+    --input: 0 0% 85%;
+    --ring: 0 0% 12%;
+    --radius: 0.5rem;
 
-    --radius: 0.75rem;
-
-    /* Custom tokens for TikTok theme */
-    --tiktok-pink: 349 93% 58%;
-    --tiktok-cyan: 178 100% 56%;
-    --glow-pink: 349 93% 58%;
-    --glow-cyan: 178 100% 56%;
-    
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(349 93% 58%), hsl(178 100% 56%));
-    --gradient-glow: linear-gradient(135deg, hsl(349 93% 58% / 0.2), hsl(178 100% 56% / 0.2));
-    
-    /* Shadows and glows */
-    --shadow-glow-pink: 0 0 30px hsl(349 93% 58% / 0.5);
-    --shadow-glow-cyan: 0 0 30px hsl(178 100% 56% / 0.5);
-    --shadow-glow-mixed: 0 0 40px hsl(349 93% 58% / 0.3), 0 0 60px hsl(178 100% 56% / 0.2);
-    
-    /* Transitions */
-    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --ink: #1f1f1f;
+    --graphite: #6b6b6b;
+    --paper: #fdfdfb;
+    --strava: #fc4c02;
   }
 }
 
@@ -66,36 +44,136 @@ All colors MUST be HSL.
   * {
     @apply border-border;
   }
-
+  html {
+    scroll-behavior: smooth;
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-family: "DM Sans", system-ui, sans-serif;
   }
 }
 
-/* Custom utilities for 3D effects */
 @layer utilities {
-  .perspective-1000 {
-    perspective: 1000px;
+  .font-hand {
+    font-family: "Caveat", "Comic Sans MS", cursive;
   }
-  
-  .transform-style-3d {
-    transform-style: preserve-3d;
+  .text-strava {
+    color: var(--strava);
   }
-  
-  .backface-hidden {
-    backface-visibility: hidden;
+  /* faint sketchbook grid for a few sections */
+  .paper-grid {
+    background-image:
+      linear-gradient(to right, rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+    background-size: 28px 28px;
   }
-  
-  .rotate-y-180 {
-    transform: rotateY(180deg);
+  /* a wobbly hand-drawn box */
+  .sketch-box {
+    border: 1.5px solid var(--ink);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
   }
-  
+  .sketch-underline {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 40 2, 80 11, 120 6 S 180 3, 198 7' stroke='%23fc4c02' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 100% 0.35em;
+    background-position: 0 100%;
+    padding-bottom: 0.1em;
+  }
   .scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
-  
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* ---------- animations ---------- */
+
+@keyframes swing {
+  0%, 100% { transform: rotate(var(--tilt, 2deg)); }
+  50% { transform: rotate(calc(var(--tilt, 2deg) * -1)); }
+}
+.swing {
+  transform-origin: 50% 0;
+  animation: swing var(--dur, 5s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+.swing:hover {
+  animation-play-state: paused;
+  transform: rotate(0deg) scale(1.04);
+  transition: transform 0.3s ease;
+  z-index: 10;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes spin-reverse {
+  to { transform: rotate(-360deg); }
+}
+/* bagel and mic never stop, on purpose */
+.bagel-spin { animation: spin 8s linear infinite; }
+.orbit { animation: spin 5s linear infinite; }
+.orbit-upright { animation: spin-reverse 5s linear infinite; }
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes board-thunk {
+  0% { transform: translateX(0) rotate(0); }
+  20% { transform: translateX(5px) rotate(0.9deg); }
+  45% { transform: translateX(-3px) rotate(-0.5deg); }
+  70% { transform: translateX(1.5px) rotate(0.2deg); }
+  100% { transform: translateX(0) rotate(0); }
+}
+
+/* arrow arcs up from the bow and lands in the target (transform-origin = arrow tip) */
+@keyframes arrow-fly {
+  0% { transform: translate(81px, 82px) rotate(-2deg); }
+  50% { transform: translate(170px, 30px) rotate(-14deg); }
+  100% { transform: translate(250px, 36px) rotate(-8deg); }
+}
+/* after the hit the shaft wobbles around the buried tip and settles */
+@keyframes arrow-quiver {
+  0% { transform: translate(250px, 36px) rotate(-8deg); }
+  12% { transform: translate(250px, 36px) rotate(-1deg); }
+  26% { transform: translate(250px, 36px) rotate(-14deg); }
+  40% { transform: translate(250px, 36px) rotate(-3.5deg); }
+  55% { transform: translate(250px, 36px) rotate(-11.5deg); }
+  70% { transform: translate(250px, 36px) rotate(-5.5deg); }
+  85% { transform: translate(250px, 36px) rotate(-9deg); }
+  100% { transform: translate(250px, 36px) rotate(-8deg); }
+}
+@keyframes impact-burst {
+  0% { opacity: 0; transform: scale(0.6); }
+  40% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.impact-burst { animation: impact-burst 0.35s ease-out forwards; }
+
+@keyframes pop-in {
+  0% { opacity: 0; transform: translateY(8px) scale(0.97); }
+  100% { opacity: 1; transform: none; }
+}
+.pop-in {
+  opacity: 0;
+  animation: pop-in 0.5s ease-out forwards;
+}
+
+@keyframes wobble-in {
+  0% { opacity: 0; transform: translateY(14px) rotate(-1deg); }
+  100% { opacity: 1; transform: none; }
+}
+.reveal {
+  opacity: 0;
+}
+.reveal.is-visible {
+  animation: wobble-in 0.7s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swing { animation: none !important; }
+  .reveal, .pop-in { opacity: 1 !important; animation: none !important; }
 }
