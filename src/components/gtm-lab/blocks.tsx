@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Block, MediaItem, Status } from "./types";
 import ShapesDemo from "./ShapesDemo";
 import DevSimulator from "./DevSimulator";
+import WaitSimulator from "./WaitSimulator";
 
 const STATUS_LABEL: Record<Status, string> = {
   observation: "Observed",
@@ -138,11 +139,9 @@ export const BlockView = ({ block }: { block: Block }) => {
       return <CodeBlock block={block} />;
 
     case "demo":
-      return block.demo === "shapes-contextual" ? (
-        <ShapesDemo observedSrc={block.props?.observedSrc} />
-      ) : (
-        <DevSimulator />
-      );
+      if (block.demo === "shapes-contextual") return <ShapesDemo observedSrc={block.props?.observedSrc} />;
+      if (block.demo === "wait-simulator") return <WaitSimulator />;
+      return <DevSimulator />;
 
     case "loop":
       return (

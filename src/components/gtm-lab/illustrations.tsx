@@ -232,12 +232,38 @@ const Funnel = ({ p }: IlloProps) => {
   );
 };
 
+/** A chat where the agent is still working, with a small sponsored card waiting beside it. */
+const WaitSlot = ({ p }: IlloProps) => (
+  <svg viewBox="0 0 400 220" className="lab-illo w-full h-auto" aria-hidden="true">
+    <rect x="16" y="16" width="230" height="188" rx="16" fill={p.soft} stroke={p.ink} {...sw} />
+    <rect x="110" y="32" width="120" height="16" rx="8" fill={p.accent} stroke={p.ink} {...sw} />
+    <rect x="30" y="60" width="150" height="14" rx="7" fill="#fff" stroke={p.ink} {...sw} />
+    <rect x="30" y="102" width="132" height="30" rx="15" fill="#fff" stroke={p.ink} {...sw} />
+    {[0, 1, 2].map((i) => (
+      <circle key={i} cx={52 + i * 22} cy="117" r="5" fill={p.ink} className="lab-cursor" style={{ animationDelay: `${i * 0.25}s` }} />
+    ))}
+    <rect x="30" y="150" width="200" height="12" rx="6" fill="#fff" stroke={p.ink} {...sw} />
+    <rect x="30" y="150" width="104" height="12" rx="6" fill={p.accent} stroke={p.ink} {...sw} />
+    <text x="30" y="188" fontSize="13" fill={p.ink} fontFamily="'IBM Plex Mono', monospace">
+      working 0:42
+    </text>
+    <g className="lab-ad">
+      <rect x="268" y="84" width="118" height="84" rx="12" fill="#fff" stroke={p.ink} strokeWidth="2" strokeDasharray="5 4" />
+      <rect x="278" y="94" width="42" height="14" rx="7" fill={p.ink} />
+      <rect x="278" y="118" width="98" height="10" rx="5" fill={p.soft} stroke={p.ink} strokeWidth="1.6" />
+      <rect x="278" y="136" width="64" height="10" rx="5" fill={p.soft} stroke={p.ink} strokeWidth="1.6" />
+    </g>
+    <path d="M250 126 H262 m-6 -6 l6 6 l-6 6" fill="none" stroke={p.ink} {...sw} />
+  </svg>
+);
+
 const map: Record<IllustrationKey, (props: IlloProps) => JSX.Element> = {
   "chat-compare": ChatCompare,
   "code-card": CodeCard,
   network: Network,
   "brand-signal": BrandSignal,
   funnel: Funnel,
+  "wait-slot": WaitSlot,
 };
 
 export const Illustration = ({ name, ...rest }: IlloProps & { name: IllustrationKey }) => {

@@ -343,5 +343,76 @@ export const koahShapes: Experiment = {
         { kind: "bullets", heading: "Validated results", status: "validated", items: [] },
       ],
     },
+    {
+      id: "wait-time",
+      label: "Wait Time",
+      headline: "Monetize the wait, not the frustration.",
+      summary: "What if a sponsored card could appear while an agent is still working, instead of after the answer?",
+      illustration: "wait-slot",
+      span: 12,
+      palette: { bg: palette.cream, ink: palette.navy, accent: palette.sage, soft: "#E9E5D8" },
+      blocks: [
+        {
+          kind: "callout",
+          tone: "info",
+          text: "Observed items come from my own Shapes session. Proposed items are a hypothesis I have not tested.",
+        },
+        {
+          kind: "text",
+          heading: "What I noticed",
+          body: "While I used Shapes, the agent worked for over a minute on several tasks at once. A status chip showed 4 tasks in progress and a running timer. Separately, a sponsored card for a travel destination appeared after a reply about a coastal hike. I could not tell which ad provider served it.",
+        },
+        {
+          kind: "media",
+          items: [
+            {
+              type: "screenshot",
+              src: "/lab/shapes-sponsored-card.png",
+              alt: "Screenshot of a Shapes chat about a coastal hike, followed by a sponsored card about gifts and Orlando",
+              caption: "Observed: a sponsored card after a reply about a hike. The topic did not match.",
+              placeholder: "",
+              aspect: "16 / 7",
+            },
+            {
+              type: "video",
+              src: "/lab/agent-waiting.mp4",
+              poster: "/lab/agent-waiting-poster.jpg",
+              alt: "Recording of a Shapes chat while the agent works, with a status chip showing 4 tasks in progress and a running timer",
+              caption: "Observed: the agent working on 4 tasks, with a running timer.",
+              placeholder: "",
+              aspect: "960 / 486",
+            },
+          ],
+        },
+        {
+          kind: "text",
+          heading: "The question",
+          body: "Can we monetize latency without monetizing frustration? Instead of interrupting a finished conversation, test a non-blocking, contextual sponsored card while the agent does its research.",
+        },
+        { kind: "demo", demo: "wait-simulator" },
+        {
+          kind: "bullets",
+          heading: "What I would test as a developer",
+          status: "proposed",
+          items: [
+            "Asynchronous ad requests during longer agent tasks.",
+            "Context matching based on the latest user intent.",
+            "Suppressing ads when responses are quick or no relevant inventory is available.",
+            "Click-through rate, measured alongside abandonment, user satisfaction and response latency.",
+          ],
+        },
+        {
+          kind: "text",
+          heading: "Why it could be a new placement",
+          body: "This is not a better ad recommendation. It is a different moment. The user is already waiting, and nothing finished is being interrupted.",
+        },
+        {
+          kind: "callout",
+          tone: "warn",
+          text: "This placement is a hypothesis. SDK support, publisher policies and user acceptance would need to be validated before recommending any production rollout.",
+        },
+        { kind: "bullets", heading: "Validated results", status: "validated", items: [] },
+      ],
+    },
   ],
 };

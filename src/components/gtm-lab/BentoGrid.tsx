@@ -14,6 +14,7 @@ const INVITE: Record<string, string> = {
   community: "Read the community notes",
   partnerships: "See the hypothesis",
   growth: "See the experiments I would run",
+  "wait-time": "Move the slider and watch the placement",
 };
 
 interface Props {

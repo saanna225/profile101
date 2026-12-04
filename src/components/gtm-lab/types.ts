@@ -2,7 +2,7 @@
 
 export type Status = "observation" | "proposed" | "validated";
 
-export type IllustrationKey = "chat-compare" | "code-card" | "network" | "brand-signal" | "funnel";
+export type IllustrationKey = "chat-compare" | "code-card" | "network" | "brand-signal" | "funnel" | "wait-slot";
 
 export interface LabPalette {
   navy: string;
@@ -39,7 +39,7 @@ export interface SourceLink {
   href: string;
 }
 
-export type DemoKey = "shapes-contextual" | "dev-simulator";
+export type DemoKey = "shapes-contextual" | "dev-simulator" | "wait-simulator";
 
 export type Block =
   | { kind: "text"; heading?: string; body: string }
