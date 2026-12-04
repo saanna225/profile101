@@ -203,3 +203,36 @@
     opacity: 0.35;
   }
 }
+
+/* Gramophone */
+@keyframes lab-disc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.lab-disc-spin {
+  animation: lab-disc-spin 2.4s linear infinite;
+}
+@keyframes lab-note {
+  0% {
+    opacity: 0;
+    transform: translate(0, 10px);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(18px, -46px);
+  }
+}
+.lab-note {
+  opacity: 0;
+  animation: lab-note 3s ease-out infinite;
+}
+.lab-disc {
+  transition:
+    left 0.7s cubic-bezier(0.3, 1.1, 0.4, 1),
+    top 0.7s cubic-bezier(0.3, 1.1, 0.4, 1),
+    transform 0.7s cubic-bezier(0.3, 1.1, 0.4, 1);
+}
