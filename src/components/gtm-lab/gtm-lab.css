@@ -1,0 +1,205 @@
+/* The GTM Lab. Scoped to .gtm-lab so the rest of the site is untouched. */
+
+.gtm-lab {
+  --lab-navy: #172d4b;
+  --lab-sky: #c5d9f5;
+  --lab-cream: #f3f0e7;
+  --lab-sage: #dce7d5;
+  --lab-amber: #ebc68b;
+  --lab-lavender: #e4dcee;
+}
+.gtm-lab .font-serif {
+  font-family: "Fraunces", Georgia, serif;
+}
+.gtm-lab .font-mono {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* ---------- machine ---------- */
+
+.lab-machine {
+  --speed: 1;
+}
+.lab-machine:hover,
+.lab-machine:focus-within,
+.lab-machine.is-on {
+  --speed: 2.2;
+}
+
+@keyframes lab-bubble {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-64px) scale(1); opacity: 0; }
+}
+.lab-bubble {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lab-bubble calc(var(--d, 3s) / var(--speed, 1)) ease-in infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes lab-fume {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  20% { opacity: 0.8; }
+  100% { transform: translate(10px, -62px) scale(1.9); opacity: 0; }
+}
+.lab-fume {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.5;
+  animation: lab-fume calc(var(--d, 6s) / var(--speed, 1)) ease-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes lab-wave {
+  to { transform: translateX(-40px); }
+}
+.lab-wave {
+  animation: lab-wave calc(2.4s / var(--speed, 1)) linear infinite;
+}
+.lab-wave-slow {
+  animation-duration: calc(3.6s / var(--speed, 1));
+  animation-direction: reverse;
+}
+
+@keyframes lab-blink {
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0.25; }
+}
+.lab-led {
+  animation: lab-blink 1.6s steps(1) infinite;
+}
+.is-on .lab-led {
+  animation-duration: 0.8s;
+}
+.lab-cursor {
+  animation: lab-blink 1s steps(1) infinite;
+}
+
+@keyframes lab-spin {
+  to { transform: rotate(360deg); }
+}
+.lab-cog {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lab-spin 18s linear infinite;
+}
+.lab-cog.is-fast {
+  animation-duration: 3s;
+}
+
+/* power button: the dashed ring pulses on hover so it is clear where to press */
+.lab-power-ring {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.25s;
+}
+.lab-machine:hover:not(.is-on) .lab-power-ring,
+.lab-machine:focus-within:not(.is-on) .lab-power-ring {
+  opacity: 1;
+  animation: lab-spin 8s linear infinite;
+}
+
+/* ---------- illustrations ---------- */
+
+@keyframes lab-flow {
+  to { stroke-dashoffset: -18; }
+}
+.lab-flow {
+  animation: lab-flow 1.4s linear infinite;
+}
+@keyframes lab-ring {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+.lab-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lab-ring 2.4s ease-out infinite;
+}
+@keyframes lab-drop {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(150px); opacity: 0; }
+}
+.lab-drop {
+  animation: lab-drop 2.2s ease-in infinite;
+}
+.lab-illo {
+  transition: transform 0.35s ease;
+  transform-origin: 50% 60%;
+}
+.lab-card:hover .lab-illo,
+.lab-card:focus-visible .lab-illo {
+  transform: translateY(-3px) rotate(-0.8deg);
+}
+.lab-card:hover .lab-ad,
+.lab-card:focus-visible .lab-ad {
+  transform: translateY(-3px);
+}
+.lab-ad {
+  transition: transform 0.35s ease;
+}
+
+/* card arrow and invitation */
+.lab-card .lab-arrow {
+  transition: transform 0.25s ease;
+}
+.lab-card:hover .lab-arrow,
+.lab-card:focus-visible .lab-arrow {
+  transform: translateX(5px);
+}
+.lab-card .lab-invite {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.lab-card:hover .lab-invite,
+.lab-card:focus-visible .lab-invite {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: none) {
+  .lab-card .lab-invite {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- overlay ---------- */
+
+@keyframes lab-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.lab-rise {
+  animation: lab-rise 0.45s ease-out both;
+}
+@keyframes lab-pop {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.lab-pop {
+  animation: lab-pop 0.5s cubic-bezier(.2,.8,.2,1) both;
+}
+
+/* striped placeholder for missing screenshots and GIFs */
+.lab-placeholder {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 10px,
+    color-mix(in srgb, var(--m-ink) 7%, transparent) 10px 11px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gtm-lab *,
+  .lab-machine * {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .lab-fume {
+    opacity: 0.35;
+  }
+}

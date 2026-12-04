@@ -1,4 +1,5 @@
 const links = [
+  { href: "#lab", label: "lab" },
   { href: "#numbers", label: "numbers" },
   { href: "#events", label: "events" },
   { href: "#projects", label: "projects" },

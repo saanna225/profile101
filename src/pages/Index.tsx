@@ -1,5 +1,6 @@
 import Nav from "@/components/sketch/Nav";
 import Hero from "@/components/sketch/Hero";
+import GtmLab from "@/components/gtm-lab/GtmLab";
 import OffTheClock from "@/components/sketch/OffTheClock";
 import NumbersRun from "@/components/sketch/NumbersRun";
 import Events from "@/components/sketch/Events";
@@ -13,6 +14,7 @@ const Index = () => (
     <Nav />
     <main>
       <Hero />
+      <GtmLab />
       <OffTheClock />
       <NumbersRun />
       <Events />
