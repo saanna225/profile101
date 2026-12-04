@@ -79,8 +79,9 @@ export const koahShapes: Experiment = {
             },
             {
               type: "screenshot",
-              alt: "Annotated screenshot of a sponsored placement",
-              caption: "Observed: the sponsored placement, annotated",
+              src: "/lab/shapes-sponsored-card.png",
+              alt: "Screenshot of a Shapes chat about a coastal hike, followed by a sponsored card about gifts and Orlando",
+              caption: "Observed: the sponsored placement. It sits after the reply, and the topic does not match.",
               placeholder: "Add your annotated screenshot of the sponsored placement here.",
               aspect: "4 / 3",
             },
@@ -257,8 +258,9 @@ export const koahShapes: Experiment = {
           items: [
             {
               type: "screenshot",
-              alt: "Screenshot of an existing advertising placement",
-              caption: "Observed: existing placements",
+              src: "/lab/shapes-sponsored-card.png",
+              alt: "Screenshot of a sponsored card inside a Shapes conversation",
+              caption: "Observed: a sponsored card already appears inside Shapes conversations. I do not know who serves it.",
               placeholder: "Add screenshots of the advertising placements you observed here.",
               aspect: "16 / 10",
             },
