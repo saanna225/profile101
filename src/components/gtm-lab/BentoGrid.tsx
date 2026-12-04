@@ -34,7 +34,7 @@ const BentoGrid = ({ modules, animate, onOpen }: Props) => (
           data-lab-card={m.id}
           onClick={(e) => onOpen(i, e.currentTarget.getBoundingClientRect())}
           aria-haspopup="dialog"
-          className={`lab-card group relative overflow-hidden rounded-[26px] border-[1.5px] p-5 text-left transition-transform duration-300 hover:-translate-y-1 focus-visible:-translate-y-1 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 md:p-7 ${SPAN[m.span]}`}
+          className={`lab-card group relative overflow-hidden rounded-[26px] border-[1.5px] p-4 text-left transition-transform duration-300 hover:-translate-y-1 focus-visible:-translate-y-1 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 md:p-5 ${SPAN[m.span]}`}
           style={
             {
               background: m.palette.bg,
@@ -51,7 +51,7 @@ const BentoGrid = ({ modules, animate, onOpen }: Props) => (
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] opacity-70">
                 {String(i + 1).padStart(2, "0")} · {m.label}
               </p>
-              <h3 className={`mt-2 font-serif font-semibold leading-[1.05] ${wide ? "text-4xl md:text-5xl" : "text-3xl"}`}>{m.headline}</h3>
+              <h3 className={`mt-2 font-serif font-semibold leading-[1.05] ${wide ? "text-3xl md:text-4xl" : "text-2xl"}`}>{m.headline}</h3>
               <p className="mt-3 max-w-md text-[15px] leading-snug opacity-80">{m.summary}</p>
               <div className="mt-5 flex items-center justify-between gap-3">
                 <span className="lab-invite font-hand text-xl leading-none">{INVITE[m.id] ?? "Open this module"}</span>
