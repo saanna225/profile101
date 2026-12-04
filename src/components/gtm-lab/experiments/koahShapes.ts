@@ -65,14 +65,15 @@ export const koahShapes: Experiment = {
           heading: "What I did",
           body: "I explored Shapes as a real user with a real shopping goal: a graduation gift for a friend who loves football, with a $200 budget. I looked at the relevance, timing and placement of every sponsored element I came across.",
         },
-        { kind: "demo", demo: "shapes-contextual" },
+        { kind: "demo", demo: "shapes-contextual", props: { observedSrc: "/lab/shapes-gift-conversation.gif" } },
         {
           kind: "media",
           items: [
             {
-              type: "screenshot",
-              alt: "Annotated screenshot of a Shapes conversation",
-              caption: "Observed: my conversation, annotated",
+              type: "gif",
+              src: "/lab/shapes-gift-conversation.gif",
+              alt: "Recording of my Shapes conversation about a football gift with a $200 budget",
+              caption: "Observed: my real Shapes conversation",
               placeholder: "Add your annotated screenshot of the Shapes conversation here.",
               aspect: "4 / 3",
             },
@@ -154,8 +155,9 @@ export const koahShapes: Experiment = {
           items: [
             {
               type: "gif",
-              alt: "Short screen recording of an integration walkthrough",
-              caption: "Short technical GIF",
+              src: "/lab/koah-sdk-setup.gif",
+              alt: "Step by step walkthrough of loading the SDK, with a synthetic chat preview",
+              caption: "Independent walkthrough. A simulation with no live SDK call.",
               placeholder: "Add a short GIF of an integration walkthrough or the simulator here.",
               aspect: "16 / 9",
             },
