@@ -2,13 +2,15 @@ import { useState } from "react";
 import "./gtm-lab.css";
 import Turntable, { type Disc } from "./Turntable";
 import BentoGrid from "./BentoGrid";
+import FeaturedVideo from "./FeaturedVideo";
 import ModuleOverlay from "./ModuleOverlay";
 import { useReducedMotion } from "./useReducedMotion";
 import { koahShapes } from "./experiments/koahShapes";
+import { composio } from "./experiments/composio";
 import type { Experiment } from "./types";
 
-/** Add future experiments here. The machine shows the first one that is "active". */
-const EXPERIMENTS: Experiment[] = [koahShapes];
+/** Add future experiments here. Each gets its own playable disc. */
+const EXPERIMENTS: Experiment[] = [koahShapes, composio];
 
 const GtmLab = () => {
   const reduced = useReducedMotion();
@@ -18,11 +20,16 @@ const GtmLab = () => {
 
   const experiment = EXPERIMENTS.find((e) => e.id === playingId) ?? null;
 
-  const discs: Disc[] = [
-    ...EXPERIMENTS.map((e) => ({ id: e.id, label: e.number, title: `${e.companies.join(" × ")}`, color: e.palette.amber })),
-    // An empty disc so the packet reads as a packet. Remove it once a second experiment exists.
-    { id: "next", label: "NEXT", title: "Next experiment", color: "#F3F0E7", empty: true },
-  ];
+  const discs: Disc[] = EXPERIMENTS.map((e) => ({ id: e.id, label: e.number, title: e.companies.join(" × "), color: e.palette.amber }));
+  if (discs.length === 1) {
+    discs.push({ id: "next", label: "NEXT", title: "Next experiment", color: "#F3F0E7", empty: true });
+  }
+
+  const selectExperiment = (id: string | null) => {
+    setActive(null);
+    setOrigin(null);
+    setPlayingId(id);
+  };
 
   const btn =
     "rounded-full font-mono text-[12px] uppercase tracking-[0.14em] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[#172D4B]";
@@ -41,29 +48,29 @@ const GtmLab = () => {
             discs={discs}
             playingId={playingId}
             reduced={reduced}
-            onPlay={(id) => setPlayingId(id)}
-            onStop={() => {
-              setPlayingId(null);
-              setActive(null);
-            }}
+            onPlay={selectExperiment}
+            onStop={() => selectExperiment(null)}
           />
           <p className="mt-14 text-center font-hand text-2xl text-[#172D4B]">Curiosity goes in. Growth comes out.</p>
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-            {playingId ? (
+          <div role="group" aria-label="Choose an experiment" className="mt-4 flex flex-wrap items-center justify-center gap-3">
+            {EXPERIMENTS.map((e) => (
+              <button
+                key={e.id}
+                type="button"
+                aria-pressed={playingId === e.id}
+                onClick={() => selectExperiment(e.id)}
+                className={`${btn} border-[1.5px] border-[#172D4B] px-4 py-2.5 transition-transform hover:-translate-y-0.5 ${playingId === e.id ? "bg-[#172D4B] text-[#F3F0E7]" : "text-[#172D4B] hover:bg-[#172D4B]/5"}`}
+              >
+                {e.number} · {e.companies.join(" × ")}
+              </button>
+            ))}
+            {playingId && (
               <button
                 type="button"
-                onClick={() => setPlayingId(null)}
-                className={`${btn} border-[1.5px] border-[#172D4B] px-5 py-2.5 text-[#172D4B] hover:bg-[#172D4B]/5`}
+                onClick={() => selectExperiment(null)}
+                className={`${btn} px-3 py-2 text-[#172D4B] underline underline-offset-4`}
               >
                 Put the disc back
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setPlayingId(EXPERIMENTS[0].id)}
-                className={`${btn} bg-[#172D4B] px-6 py-3 text-[#F3F0E7] transition-transform hover:-translate-y-0.5`}
-              >
-                Play Experiment {EXPERIMENTS[0].number}
               </button>
             )}
           </div>
@@ -73,7 +80,8 @@ const GtmLab = () => {
           {experiment ? (
             <div key={experiment.id} className={reduced ? "" : "lab-rise"} style={{ animationDelay: reduced ? undefined : "0.45s" }}>
               <ExperimentHeader e={experiment} />
-              <div className="mt-5">
+              {experiment.featuredVideo && <div className="mt-5"><FeaturedVideo video={experiment.featuredVideo} /></div>}
+              {experiment.modules.length > 0 && <div className="mt-5">
                 <BentoGrid
                   modules={experiment.modules}
                   animate={!reduced}
@@ -82,7 +90,7 @@ const GtmLab = () => {
                     setActive(i);
                   }}
                 />
-              </div>
+              </div>}
             </div>
           ) : (
             <div className="grid min-h-[320px] place-items-center rounded-[26px] border-[1.5px] border-dashed border-[#172D4B]/40 p-8 text-center">
@@ -103,7 +111,7 @@ const GtmLab = () => {
           reduced={reduced}
           onIndex={setActive}
           onClose={() => {
-            const id = active !== null ? experiment.modules[active].id : null;
+            const id = active !== null ? experiment.modules[active]?.id : null;
             setActive(null);
             // Put keyboard focus back on the card that was opened.
             if (id) requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-lab-card="${id}"]`)?.focus({ preventScroll: true }));

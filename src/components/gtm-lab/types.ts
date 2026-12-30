@@ -39,6 +39,14 @@ export interface SourceLink {
   href: string;
 }
 
+/** Optional video shown above the module grid. */
+export interface FeaturedVideo {
+  title: string;
+  embedUrl: string;
+  watchUrl: string;
+  duration: string;
+}
+
 export type DemoKey = "shapes-contextual" | "dev-simulator" | "wait-simulator";
 
 export type Block =
@@ -77,5 +85,6 @@ export interface Experiment {
   tags: string[];
   disclaimer: string;
   palette: LabPalette;
+  featuredVideo?: FeaturedVideo;
   modules: LabModule[];
 }
