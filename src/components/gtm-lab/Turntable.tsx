@@ -72,7 +72,9 @@ const Turntable = ({ discs, playingId, reduced, onPlay, onStop }: Props) => {
   const fanned = hover || focusIn || pinned;
   const playing = playingId !== null;
   const inPacket = discs.filter((d) => d.id !== playingId);
-  const gap = inPacket.length > 1 ? Math.min(50, 90 / (inPacket.length - 1)) : 0;
+  // Two real discs need enough space for both centres to be tappable on small screens.
+  const gap = inPacket.length === 2 ? 84 : inPacket.length > 2 ? Math.min(50, 90 / (inPacket.length - 1)) : 0;
+  const fanCenter = inPacket.length === 2 ? PACKET_X - 16 : PACKET_X;
 
   const place = (d: Disc) => {
     if (d.id === playingId) {
@@ -81,7 +83,7 @@ const Turntable = ({ discs, playingId, reduced, onPlay, onStop }: Props) => {
     const i = inPacket.findIndex((p) => p.id === d.id);
     const off = (i - (inPacket.length - 1) / 2) * gap;
     return fanned
-      ? { x: PACKET_X + off, y: 286, rx: 0, rz: off * 0.18, s: 0.56, z: Math.max(0, 2 - i) }
+      ? { x: fanCenter + off, y: 286, rx: 0, rz: off * 0.18, s: 0.56, z: Math.max(0, 2 - i) }
       : { x: PACKET_X + off * 0.4, y: 350, rx: 0, rz: 0, s: 0.56, z: Math.max(0, 2 - i) };
   };
 
